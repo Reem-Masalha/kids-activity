@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="رسم توضيحي للتجربة">
+<rect width="200" height="200" rx="26" fill="#edf2eb"/><circle cx="100" cy="100" r="82" fill="#d8e7de" opacity=".65"/>
+<g transform="rotate(8 100 100)"><circle cx="100" cy="100" r="57" fill="#e1b45e"/><path d="M100 43c-25 35-25 79 0 114 25-35 25-79 0-114" fill="#6d9d91"/><path d="M42 100h116" stroke="#fff" stroke-width="5"/></g>
+<circle cx="45" cy="47" r="6" fill="#d99a50"/><path d="M151 39l7 10 12 2-9 8 2 12-12-6-11 6 2-12-9-8 12-2z" fill="#d99a50" opacity=".75"/>
+<text x="100" y="188" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="2" fill="#526e67">HOME LAB / 04</text></svg>
