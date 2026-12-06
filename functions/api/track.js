@@ -1,12 +1,14 @@
 export async function onRequestPost({ request, env }) {
   const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
   if (request.method !== "POST") return new Response(null, { status: 405, headers });
+
   let body;
   try {
     const raw = await request.text();
     if (raw.length > 2048) return new Response(null, { status: 413, headers });
     body = JSON.parse(raw);
   } catch { return new Response(null, { status: 400, headers }); }
+
   const type = body?.type;
   const session = body?.session;
   const page = typeof body?.page === "string" ? body.page.slice(0, 180) : "/";
@@ -14,13 +16,28 @@ export async function onRequestPost({ request, env }) {
   if (!["pageview", "experiment_open"].includes(type) || typeof session !== "string" || session.length < 16 || session.length > 100) {
     return new Response(null, { status: 400, headers });
   }
+
+  // Never include the administration area or known automated preview/crawler requests.
+  if (/^\/?admin(?:\.html)?(?:[/?#]|$)/i.test(page)) return new Response(null, { status: 204, headers });
+  const ua = request.headers.get("user-agent") || "";
+  if (/bot|crawler|spider|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegrambot|discordbot|slackbot/i.test(ua) || request.cf?.botManagement?.verifiedBot) {
+    return new Response(null, { status: 204, headers });
+  }
+
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(session));
   const sessionHash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
   const country = request.cf?.country || null;
-  const ua = request.headers.get("user-agent") || "";
   const device = /tablet|ipad/i.test(ua) ? "tablet" : /mobile|android|iphone/i.test(ua) ? "mobile" : "desktop";
+
   let referrer = null;
-  try { const r = request.headers.get("referer"); if (r) referrer = new URL(r).hostname.slice(0, 120); } catch {}
+  try {
+    const rawReferrer = request.headers.get("referer");
+    if (rawReferrer) {
+      const parsed = new URL(rawReferrer);
+      if (parsed.hostname !== new URL(request.url).hostname) referrer = parsed.hostname.slice(0, 120);
+    }
+  } catch {}
+
   try {
     await env.ANALYTICS_DB.prepare(
       "INSERT INTO events (event_type, session_hash, page_path, experiment_id, country, device_type, referrer_host) VALUES (?, ?, ?, ?, ?, ?, ?)"
