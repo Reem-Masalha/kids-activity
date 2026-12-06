@@ -1,31 +1,42 @@
-const enc=new TextEncoder();
-function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(s+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));}
-async function valid(token,secret){
-  try{
-    const [payload,signature]=token.split(".");
-    const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
-    const ok=await crypto.subtle.verify("HMAC",key,unb64(signature),enc.encode(payload));
-    if(!ok)return false;
-    const data=JSON.parse(new TextDecoder().decode(unb64(payload)));
-    return Number.isFinite(data.exp)&&data.exp>Date.now();
-  }catch{return false;}
+const enc = new TextEncoder();
+function unb64(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(s + "=".repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
 }
-export async function onRequestGet({request,env}){
-  const headers={"content-type":"application/json; charset=utf-8","cache-control":"no-store"};
-  if(!env.ADMIN_SESSION_SECRET||!env.ANALYTICS_DB)return Response.json({error:"not_configured"},{status:503,headers});
-  const cookie=request.headers.get("Cookie")||"";
-  const match=cookie.match(/(?:^|;\s*)lab_admin=([^;]+)/);
-  if(!match||!await valid(match[1],env.ADMIN_SESSION_SECRET))return Response.json({error:"unauthorized"},{status:401,headers});
-  try{
-    const db=env.ANALYTICS_DB;
-    const [totals,daily,popular,countries,devices,referrers]=await Promise.all([
-      db.prepare("SELECT COUNT(*) AS events, COUNT(DISTINCT session_hash) AS visitors, SUM(CASE WHEN event_type='pageview' THEN 1 ELSE 0 END) AS pageviews, SUM(CASE WHEN event_type='experiment_open' THEN 1 ELSE 0 END) AS experiment_opens FROM events").all(),
+async function valid(token, secret) {
+  try {
+    const [payload, signature] = token.split(".");
+    const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+    if (!await crypto.subtle.verify("HMAC", key, unb64(signature), enc.encode(payload))) return false;
+    const data = JSON.parse(new TextDecoder().decode(unb64(payload)));
+    return Number.isFinite(data.exp) && data.exp > Date.now();
+  } catch { return false; }
+}
+export async function onRequestGet({ request, env }) {
+  const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+  if (!env.ADMIN_SESSION_SECRET || !env.ANALYTICS_DB) return Response.json({ error: "not_configured" }, { status: 503, headers });
+  const cookie = request.headers.get("Cookie") || "";
+  const match = cookie.match(/(?:^|;\\s*)lab_admin=([^;]+)/);
+  if (!match || !await valid(match[1], env.ADMIN_SESSION_SECRET)) return Response.json({ error: "unauthorized" }, { status: 401, headers });
+  try {
+    const db = env.ANALYTICS_DB;
+    const [totals, daily, popular, countries, devices, referrers] = await Promise.all([
+      db.prepare("SELECT COUNT(*) AS events, COUNT(DISTINCT CASE WHEN event_type='pageview' THEN session_hash END) AS visitors, SUM(CASE WHEN event_type='pageview' THEN 1 ELSE 0 END) AS pageviews, SUM(CASE WHEN event_type='experiment_open' THEN 1 ELSE 0 END) AS experiment_opens, MAX(occurred_at) AS last_updated FROM events").all(),
       db.prepare("SELECT substr(occurred_at,1,10) AS day, COUNT(*) AS views FROM events WHERE event_type='pageview' AND occurred_at >= datetime('now','-29 days') GROUP BY day ORDER BY day").all(),
       db.prepare("SELECT experiment_id, COUNT(*) AS opens FROM events WHERE event_type='experiment_open' AND experiment_id IS NOT NULL GROUP BY experiment_id ORDER BY opens DESC LIMIT 12").all(),
-      db.prepare("SELECT COALESCE(country,'غير محدد') AS country, COUNT(DISTINCT session_hash) AS visitors FROM events GROUP BY country ORDER BY visitors DESC LIMIT 12").all(),
-      db.prepare("SELECT COALESCE(device_type,'غير محدد') AS device, COUNT(DISTINCT session_hash) AS visitors FROM events GROUP BY device_type ORDER BY visitors DESC").all(),
-      db.prepare("SELECT COALESCE(referrer_host,'مباشر / غير محدد') AS referrer, COUNT(*) AS visits FROM events WHERE event_type='pageview' GROUP BY referrer_host ORDER BY visits DESC LIMIT 10").all()
+      db.prepare("SELECT COALESCE(country,'غير محدد') AS country, COUNT(DISTINCT session_hash) AS visitors FROM events WHERE event_type='pageview' GROUP BY country ORDER BY visitors DESC LIMIT 12").all(),
+      db.prepare("SELECT COALESCE(device_type,'غير محدد') AS device, COUNT(DISTINCT session_hash) AS visitors FROM events WHERE event_type='pageview' GROUP BY device_type ORDER BY visitors DESC").all(),
+      db.prepare("SELECT COALESCE(referrer_host,'زيارة مباشرة') AS referrer, COUNT(*) AS visits FROM events WHERE event_type='pageview' GROUP BY referrer_host ORDER BY visits DESC LIMIT 10").all()
     ]);
-    return Response.json({totals:totals.results?.[0]||{},daily:daily.results||[],popular:popular.results||[],countries:countries.results||[],devices:devices.results||[],referrers:referrers.results||[]},{headers});
-  }catch{return Response.json({error:"analytics_unavailable"},{status:503,headers});}
+    return Response.json({
+      totals: totals.results?.[0] || {},
+      daily: daily.results || [],
+      popular: popular.results || [],
+      countries: countries.results || [],
+      devices: devices.results || [],
+      referrers: referrers.results || []
+    }, { headers });
+  } catch {
+    return Response.json({ error: "analytics_unavailable" }, { status: 503, headers });
+  }
 }
