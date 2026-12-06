@@ -6,6 +6,7 @@
   const status = document.querySelector("#statsStatus");
   const refresh = document.querySelector("#refreshStats");
   const logout = document.querySelector("#logout");
+  const reset = document.querySelector("#resetStats");
   const fmt = n => Number(n || 0).toLocaleString("ar");
   const safe = v => String(v ?? "—").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -82,6 +83,23 @@
   });
 
   refresh.addEventListener("click", () => load().catch(e => { status.textContent = e.message; }));
+  reset.addEventListener("click", async () => {
+    if (!confirm("هل أنت متأكدة من حذف جميع سجلات الإحصاءات وإعادتها إلى الصفر؟ لا يمكن التراجع عن هذه العملية.")) return;
+    reset.disabled = true;
+    reset.textContent = "جارٍ تصفير الإحصاءات…";
+    status.textContent = "يجري حذف السجلات القديمة";
+    try {
+      const r = await fetch("/api/admin-reset", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" } });
+      if (r.status === 401) throw new Error("انتهت جلسة الإدارة. سجّلي الدخول مجددًا.");
+      if (!r.ok) throw new Error("تعذر تصفير الإحصاءات. حاولي مرة أخرى.");
+      const result = await r.json();
+      status.textContent = "تم حذف " + fmt(result.deleted) + " سجل. أصبحت الإحصاءات صفرًا.";
+      await load();
+      status.textContent = "تم تصفير الإحصاءات بنجاح. " + status.textContent;
+    } catch (e) { status.textContent = e.message; }
+    finally { reset.disabled = false; reset.textContent = "إعادة الإحصاءات إلى الصفر"; }
+  });
+
   logout.addEventListener("click", async () => {
     await fetch("/api/admin-logout", { method: "POST", credentials: "same-origin" });
     panel.hidden = true;
