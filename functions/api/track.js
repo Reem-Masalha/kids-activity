@@ -19,7 +19,11 @@ export async function onRequestPost({ request, env }) {
 
   // Never include the administration area or known automated preview/crawler requests.
   if (/^\/?admin(?:\.html)?(?:[/?#]|$)/i.test(page)) return new Response(null, { status: 204, headers });
+  const requestUrl = new URL(request.url);
+  if (requestUrl.hostname !== "kids-activity.pages.dev") return new Response(null, { status: 204, headers });
   const ua = request.headers.get("user-agent") || "";
+  const botScore = request.cf?.botManagement?.score;
+  if (typeof botScore === "number" && botScore < 30) return new Response(null, { status: 204, headers });
   if (/bot|crawler|spider|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegrambot|discordbot|slackbot/i.test(ua) || request.cf?.botManagement?.verifiedBot) {
     return new Response(null, { status: 204, headers });
   }
@@ -34,7 +38,7 @@ export async function onRequestPost({ request, env }) {
     const rawReferrer = request.headers.get("referer");
     if (rawReferrer) {
       const parsed = new URL(rawReferrer);
-      if (parsed.hostname !== new URL(request.url).hostname) referrer = parsed.hostname.slice(0, 120);
+      if (parsed.hostname !== requestUrl.hostname) referrer = parsed.hostname.slice(0, 120);
     }
   } catch {}
 
