@@ -21,7 +21,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const db = env.ANALYTICS_DB;
     const [totals, daily, popular, countries, devices, referrers] = await Promise.all([
-      db.prepare("SELECT COUNT(*) AS events, COUNT(DISTINCT CASE WHEN event_type='pageview' THEN session_hash END) AS visitors, SUM(CASE WHEN event_type='pageview' THEN 1 ELSE 0 END) AS pageviews, SUM(CASE WHEN event_type='experiment_open' THEN 1 ELSE 0 END) AS experiment_opens, MAX(occurred_at) AS last_updated FROM events").all(),
+      db.prepare("SELECT COUNT(*) AS events, COUNT(DISTINCT CASE WHEN event_type='pageview' AND occurred_at >= datetime('now','-29 days') THEN session_hash END) AS visitors, SUM(CASE WHEN event_type='pageview' THEN 1 ELSE 0 END) AS pageviews, SUM(CASE WHEN event_type='experiment_open' THEN 1 ELSE 0 END) AS experiment_opens, MAX(occurred_at) AS last_updated FROM events").all(),
       db.prepare("SELECT substr(occurred_at,1,10) AS day, COUNT(*) AS views FROM events WHERE event_type='pageview' AND occurred_at >= datetime('now','-29 days') GROUP BY day ORDER BY day").all(),
       db.prepare("SELECT experiment_id, COUNT(*) AS opens FROM events WHERE event_type='experiment_open' AND experiment_id IS NOT NULL GROUP BY experiment_id ORDER BY opens DESC LIMIT 12").all(),
       db.prepare("SELECT COALESCE(country,'غير محدد') AS country, COUNT(DISTINCT session_hash) AS visitors FROM events WHERE event_type='pageview' GROUP BY country ORDER BY visitors DESC LIMIT 12").all(),
