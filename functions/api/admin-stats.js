@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
   const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
   if (!env.ADMIN_SESSION_SECRET || !env.ANALYTICS_DB) return Response.json({ error: "not_configured" }, { status: 503, headers });
   const cookie = request.headers.get("Cookie") || "";
-  const match = cookie.match(/(?:^|;\\s*)lab_admin=([^;]+)/);
+  const match = cookie.match(/(?:^|;\s*)lab_admin=([^;]+)/);
   if (!match || !await valid(match[1], env.ADMIN_SESSION_SECRET)) return Response.json({ error: "unauthorized" }, { status: 401, headers });
   try {
     const db = env.ANALYTICS_DB;
