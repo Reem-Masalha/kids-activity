@@ -48,6 +48,7 @@
         experiment_title: ((window.EXPERIMENTS || []).find(e => e.id === x.experiment_id) || {}).title || x.experiment_id
       })), [["التجربة", "experiment_title"], ["مرات الفتح", "opens"]]);
       table("#countryTable", d.countries, [["الدولة", "country"], ["زوار فريدون", "visitors"]]);
+      table("#cityTable", d.cities, [["الدولة","country"],["المدينة","city"],["زوار فريدون","visitors"]]);
       table("#deviceTable", d.devices, [["الجهاز", "device"], ["زوار فريدون", "visitors"]]);
       table("#referrerTable", d.referrers, [["مصدر الزيارة", "referrer"], ["الزيارات", "visits"]]);
       table("#dailyTable", d.daily, [["التاريخ", "day"], ["مشاهدات", "views"]]);
