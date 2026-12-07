@@ -6,7 +6,7 @@ export async function onRequestPost({ request, env }) {
  let b;try{const raw=await request.text();if(raw.length>2048)return new Response(null,{status:413,headers});b=JSON.parse(raw)}catch{return new Response(null,{status:400,headers})}
  const type=b?.type,session=b?.session,page=typeof b?.page==="string"?b.page.slice(0,180):"/",experiment=typeof b?.experiment==="string"?b.experiment.slice(0,80):null;
  if(!["pageview","experiment_open"].includes(type)||typeof session!=="string"||session.length<16||session.length>100)return new Response(null,{status:400,headers});
- if(/^\/?admin(?:\.html)?(?:[/?#]|$)/i.test(page)||u.hostname!=="kids-activity.pages.dev")return new Response(null,{status:204,headers});
+ if(/^\/?(?:admin(?:\.html)?|control-room-4d91c7\.html)(?:[/?#]|$)/i.test(page)||u.hostname!=="kids-activity.pages.dev")return new Response(null,{status:204,headers});
  const ua=request.headers.get("user-agent")||"",score=request.cf?.botManagement?.score;
  if((typeof score==="number"&&score<30)||/bot|crawler|spider|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegrambot|discordbot|slackbot|curl|wget|python-requests/i.test(ua)||request.cf?.botManagement?.verifiedBot)return new Response(null,{status:204,headers});
  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(session)),hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
