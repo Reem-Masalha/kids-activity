@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="قرص بنهام بالأبيض والأسود"><defs><clipPath id="disc"><circle cx="100" cy="100" r="78"/></clipPath></defs><rect width="200" height="200" rx="22" fill="#edf2eb"/><circle cx="100" cy="100" r="82" fill="#fff" stroke="#397b73" stroke-width="4"/><g clip-path="url(#disc)" fill="#111"><path d="M100 100L100 22A78 78 0 0 1 150 40L100 100Z"/><path d="M100 100L174 76A78 78 0 0 1 178 111L100 100Z"/><path d="M100 100L164 145A78 78 0 0 1 135 173L100 100Z"/><path d="M100 100L92 178A78 78 0 0 1 57 163L100 100Z"/><path d="M100 100L26 125A78 78 0 0 1 22 91L100 100Z"/><path d="M100 100L42 48A78 78 0 0 1 74 24L100 100Z"/><path d="M100 100L100 54A46 46 0 0 1 129 64L100 100Z"/><path d="M100 100L144 91A45 45 0 0 1 139 119L100 100Z"/><path d="M100 100L122 141A46 46 0 0 1 94 146L100 100Z"/><path d="M100 100L58 117A45 45 0 0 1 56 91L100 100Z"/><path d="M100 100L70 63A46 46 0 0 1 96 54L100 100Z"/></g><circle cx="100" cy="100" r="13" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="100" cy="100" r="4" fill="#111"/><text x="100" y="192" text-anchor="middle" font-family="Arial" font-size="8" fill="#526e67">BENHAM'S DISC</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="180mm" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="white"/>
+<defs><clipPath id="circle"><circle cx="300" cy="300" r="270"/></clipPath></defs>
+<g clip-path="url(#circle)">
+<rect x="30" y="30" width="540" height="540" fill="white"/>
+<path d="M300 30 A270 270 0 0 0 300 570 Z" fill="black"/>
+<g fill="none" stroke="black" stroke-width="9">
+<path d="M300 300 m0 -238 A238 238 0 0 1 468 132"/>
+<path d="M300 300 m0 -214 A214 214 0 0 1 451 149"/>
+<path d="M300 300 m0 -190 A190 190 0 0 1 434 166"/>
+<path d="M300 300 m0 -238 A238 238 0 0 0 132 132"/>
+<path d="M300 300 m0 -214 A214 214 0 0 0 149 149"/>
+<path d="M300 300 m0 -190 A190 190 0 0 0 166 166"/>
+<path d="M300 300 m0 238 A238 238 0 0 1 468 468"/>
+<path d="M300 300 m0 214 A214 214 0 0 1 451 451"/>
+<path d="M300 300 m0 190 A190 190 0 0 1 434 434"/>
+<path d="M300 300 m0 238 A238 238 0 0 0 132 468"/>
+<path d="M300 300 m0 214 A214 214 0 0 0 149 451"/>
+<path d="M300 300 m0 190 A190 190 0 0 0 166 434"/>
+</g>
+</g>
+<circle cx="300" cy="300" r="270" fill="none" stroke="black" stroke-width="3"/>
+<circle cx="300" cy="300" r="12" fill="white" stroke="black" stroke-width="3"/>
+<path d="M285 300h30 M300 285v30" stroke="black" stroke-width="3"/>
+<text x="300" y="590" text-anchor="middle" font-family="Arial" font-size="12">BENHAM'S TOP — PRINT AT 100%</text>
+</svg>
