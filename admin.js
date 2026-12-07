@@ -51,6 +51,7 @@
       table("#deviceTable", d.devices, [["الجهاز", "device"], ["زوار فريدون", "visitors"]]);
       table("#referrerTable", d.referrers, [["مصدر الزيارة", "referrer"], ["الزيارات", "visits"]]);
       table("#dailyTable", d.daily, [["التاريخ", "day"], ["مشاهدات", "views"]]);
+      table("#reportsTable", (d.reports || []).map(x => ({date:x.occurred_at, type:(x.page_path||"").startsWith("error:")?"بلاغ عن خطأ":"اقتراح", details:(x.page_path||"").replace(/^(error|suggestion): /,""), experiment:x.experiment_id||"عام"})), [["التاريخ","date"],["النوع","type"],["التجربة","experiment"],["التفاصيل","details"]]);
       const updated = t.last_updated ? new Date(t.last_updated.replace(" ", "T") + "Z").toLocaleString("ar") : "لا توجد زيارات مسجلة بعد";
       status.textContent = "آخر تحديث: " + updated;
       return true;
