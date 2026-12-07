@@ -1,0 +1,44 @@
+name: Validate website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Check scripts and experiment artwork
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check category.js
+          node --check experiments.js
+          node --check theme.js
+      - name: Verify all experiments have matching detail illustrations
+        run: |
+          node <<'NODE'
+          global.window = {};
+          require('./experiments.js');
+          const fs = require('node:fs');
+          const experiments = window.EXPERIMENTS;
+          if (!Array.isArray(experiments) || experiments.length !== 22) {
+            throw new Error(`Expected 22 experiments; found ${experiments?.length ?? 'none'}`);
+          }
+          const missing = experiments
+            .filter(({ id }) => !fs.existsSync(`assets/experiments/detail/${id}.svg`))
+            .map(({ id }) => id);
+          if (missing.length) throw new Error(`Missing illustrations: ${missing.join(', ')}`);
+          console.log(`Verified ${experiments.length} experiments and their illustrations.`);
+          NODE
