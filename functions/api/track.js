@@ -12,5 +12,5 @@ export async function onRequestPost({ request, env }) {
  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(session)),hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
  const country=request.cf?.country||null,device=/tablet|ipad/i.test(ua)?"tablet":/mobile|android|iphone/i.test(ua)?"mobile":"desktop";
  let referrer=null;try{const raw=request.headers.get("referer");if(raw){const parsed=new URL(raw);if(parsed.hostname!==u.hostname)referrer=parsed.hostname.slice(0,120)}}catch{}
- try{await env.ANALYTICS_DB.prepare("INSERT INTO events (event_type,session_hash,page_path,experiment_id,country,device_type,referrer_host,city) VALUES (?,?,?,?,?,?,?,?)").bind(type,hash,page,experiment,country,device,referrer,request.cf?.city||null).run();return new Response(null,{status:204,headers})}catch{return new Response(JSON.stringify({error:"tracking_unavailable"}),{status:503,headers})}
+ try{await env.ANALYTICS_DB.prepare("INSERT INTO events (event_type,session_hash,page_path,experiment_id,country,device_type,referrer_host) VALUES (?,?,?,?,?,?,?)").bind(type,hash,page,experiment,country,device,referrer).run();return new Response(null,{status:204,headers})}catch{return new Response(JSON.stringify({error:"tracking_unavailable"}),{status:503,headers})}
 }
