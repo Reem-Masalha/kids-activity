@@ -12,3 +12,16 @@
 .experiment-card{height:auto!important;min-height:0;overflow:visible}
 .card-content{min-width:0;height:auto;overflow:visible}
 .card-content h3,.card-content p,.card-tag,.card-bottom,.card-bottom span{display:block;height:auto;max-height:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal}
+
+/* Definitive card layout override: fixed image frame, unrestricted title and metadata */
+.experiment-grid{align-items:stretch!important}
+.experiment-card{display:flex!important;flex-direction:column!important;min-width:0!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.experiment-card .card-art{display:block!important;position:relative!important;width:100%!important;height:190px!important;min-height:190px!important;max-height:190px!important;aspect-ratio:auto!important;overflow:hidden!important;flex:0 0 190px!important}
+.experiment-card .card-art img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center center!important;padding:8px!important}
+.experiment-card .card-content{display:block!important;flex:1 0 auto!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:18px 20px 20px!important}
+.experiment-card .card-tag{display:inline-block!important;max-width:100%!important;height:auto!important;max-height:none!important;white-space:normal!important;overflow:visible!important;line-height:1.8!important}
+.experiment-card .card-content h3{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;line-height:1.7!important;-webkit-line-clamp:unset!important;-webkit-box-orient:unset!important}
+.experiment-card .card-content p{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+.experiment-card .card-bottom{display:flex!important;align-items:flex-start!important;flex-wrap:wrap!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.experiment-card .card-bottom span{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;line-height:1.8!important}
+@media(max-width:700px){.experiment-card .card-art{height:190px!important;min-height:190px!important;max-height:190px!important;flex-basis:190px!important}}
