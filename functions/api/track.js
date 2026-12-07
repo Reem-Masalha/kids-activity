@@ -10,7 +10,12 @@ export async function onRequestPost({ request, env }) {
  const ua=request.headers.get("user-agent")||"",score=request.cf?.botManagement?.score;
  if((typeof score==="number"&&score<30)||/bot|crawler|spider|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegrambot|discordbot|slackbot|curl|wget|python-requests/i.test(ua)||request.cf?.botManagement?.verifiedBot)return new Response(null,{status:204,headers});
  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(session)),hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
- const country=request.cf?.country||null,city=null,region=null,device=/tablet|ipad/i.test(ua)?"tablet":/mobile|android|iphone/i.test(ua)?"mobile":"desktop";
+ // Cloudflare supplies approximate IP-based geolocation on the incoming request.
+ // Do not collect or persist the visitor's raw IP address.
+ const country=request.cf?.country||null;
+ const city=typeof request.cf?.city==="string"?request.cf.city.slice(0,120):null;
+ const region=typeof request.cf?.region==="string"?request.cf.region.slice(0,120):null;
+ const device=/tablet|ipad/i.test(ua)?"tablet":/mobile|android|iphone/i.test(ua)?"mobile":"desktop";
  let referrer=null;try{const raw=request.headers.get("referer");if(raw){const parsed=new URL(raw);if(parsed.hostname!==u.hostname)referrer=parsed.hostname.slice(0,120)}}catch{}
  try{await env.ANALYTICS_DB.prepare("INSERT INTO events (event_type,session_hash,page_path,experiment_id,country,device_type,referrer_host,city,region) VALUES (?,?,?,?,?,?,?,?,?)").bind(type,hash,page,experiment,country,device,referrer,city,region).run();return new Response(null,{status:204,headers})}catch{return new Response(JSON.stringify({error:"tracking_unavailable"}),{status:503,headers})}
 }
