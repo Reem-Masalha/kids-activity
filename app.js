@@ -25,7 +25,7 @@ anger:'<path d="M48 53q52 12 104 0l-8 105q-44 18-88 0z" fill="#f8fbf8" fill-opac
 stickers:'<rect x="48" y="42" width="104" height="116" rx="5" fill="#cce3e3" fill-opacity=".35" stroke="#397b73" stroke-width="4"/><path d="M72 100l10-24 10 24 24 3-18 15 6 23-22-13-21 13 5-23-18-15z" fill="#e5b86b" stroke="#fff" stroke-width="3"/><path d="M126 58q17-14 24 3-3 18-24 17-20 0-20-17 6-17 20-3" fill="#82b9c2"/>',
 balloon:'<path d="M100 92C47 55 77 15 100 24c23-9 53 31 0 68z" fill="#d97979" stroke="#a75d61" stroke-width="4"/><path d="M95 92l5 10 5-10" fill="#a75d61"/><path d="M100 102v28" stroke="#397b73" stroke-width="3"/><path d="M65 130h70l-8 29H73z" fill="#d8e8e1" stroke="#397b73" stroke-width="4"/><path d="M72 130V112h56v18" fill="none" stroke="#397b73" stroke-width="4"/><path d="M60 46l-12-12m92 12 12-12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
 };return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" role="img" aria-label="'+title+'"><rect width="200" height="200" rx="22" fill="#edf2eb"/><circle cx="100" cy="96" r="78" fill="#d8e7de"/>'+ (scenes[id]||scenes.lava) +'<text x="100" y="188" text-anchor="middle" font-family="Arial" font-size="9" fill="#526e67">HOME LAB</text></svg>'}
-function normalizeText(v){return String(v||"").normalize("NFD").replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").toLowerCase()}
+function normalizeText(v){return String(v||"").normalize("NFD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").toLowerCase()}
 function render(){
  const q=normalizeText(search.value.trim()),age=ageFilter?.value||"all",format=formatFilter?.value||"all";
  const rows=data.filter(x=>{
