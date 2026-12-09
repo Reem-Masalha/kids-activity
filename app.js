@@ -31,7 +31,7 @@ function render(){
  const rows=data.filter(x=>{
   const g=guides[x.id]||{},haystack=[x.title,x.topic,x.category,x.level,...(x.materials||[]),...(x.alternatives||[]),...(x.steps||[]),x.science,x.warning,x.verse,x.source,...Object.values(g)].filter(Boolean).join(" ");
   const adultDemo=(g.format||"").includes("يشاهد الطفل");
-  const isOngoing=(g.format||"").includes("متابعة")||(g.format||"").includes("صنع");
+  const isOngoing=(g.format||"").includes("متابعة");
   const ageNumber=parseInt(g.age,10)||0;
   const ageOk=age==="all"||(age==="young"&&ageNumber>0&&ageNumber<=5)||(age==="older"&&ageNumber>=6);
   const formatOk=format==="all"||(format==="hands"&&!adultDemo&&!isOngoing)||(format==="adult"&&adultDemo)||(format==="ongoing"&&isOngoing);
