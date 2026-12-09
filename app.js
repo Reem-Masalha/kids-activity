@@ -30,10 +30,11 @@ function render(){
  const q=normalizeText(search.value.trim()),age=ageFilter?.value||"all",format=formatFilter?.value||"all";
  const rows=data.filter(x=>{
   const g=guides[x.id]||{},haystack=[x.title,x.topic,x.category,x.level,...(x.materials||[]),...(x.alternatives||[]),...(x.steps||[]),x.science,x.warning,x.verse,x.source,...Object.values(g)].filter(Boolean).join(" ");
-  const isAdult=(g.age||"").includes("للبالغين")||(g.age||"").includes("للمشاهدة");
+  const adultDemo=(g.format||"").includes("يشاهد الطفل");
   const isOngoing=(g.format||"").includes("متابعة")||(g.format||"").includes("صنع");
-  const ageOk=age==="all"||(age==="children"&&!isAdult)||(age==="adult"&&isAdult);
-  const formatOk=format==="all"||(format==="hands"&&!isAdult&&!isOngoing)||(format==="adult"&&isAdult)||(format==="ongoing"&&isOngoing);
+  const ageNumber=parseInt(g.age,10)||0;
+  const ageOk=age==="all"||(age==="young"&&ageNumber>0&&ageNumber<=5)||(age==="older"&&ageNumber>=6);
+  const formatOk=format==="all"||(format==="hands"&&!adultDemo&&!isOngoing)||(format==="adult"&&adultDemo)||(format==="ongoing"&&isOngoing);
   return (!q||normalizeText(haystack).includes(q))&&(active==="الكل"||x.category===active)&&ageOk&&formatOk;
  });
  grid.innerHTML=rows.map(x=>{const g=guides[x.id]||{};return '<article class="experiment-card" data-open="'+x.id+'" tabindex="0" role="button" aria-label="افتح تجربة '+x.title+'"><div class="card-art"><span class="card-number">LAB / '+String(data.indexOf(x)+1).padStart(2,"0")+'</span><img class="card-illustration" src="assets/experiments/detail/'+x.id+'.svg?v=20261208-1" alt="رسم توضيحي لتجربة '+x.title+'"></div><div class="card-content"><span class="card-tag">'+x.category+'</span><h3>'+x.title+'</h3><p>'+x.topic+'</p><div class="card-meta"><span>العمر: '+(g.age||"بحسب إشراف البالغ")+'</span><span>المدة: '+(g.duration||"غير محددة")+'</span></div><div class="card-bottom"><span>'+(g.format||x.level)+'</span><b>←</b></div></div></article>'}).join("");
