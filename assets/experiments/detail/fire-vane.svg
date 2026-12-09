@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t d">
+<title id="t">شبّابة تدور فوق شموع</title><desc id="d">مروحة ألمنيوم صغيرة فوق أربع شموع، مع أسهم تبين صعود الهواء الساخن.</desc>
+<rect width="800" height="450" rx="24" fill="#edf2eb"/>
+<circle cx="400" cy="205" r="160" fill="#dcebe4"/>
+<g stroke="#d99a50" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9">
+<path d="M310 285C290 230 315 178 350 135"/><path d="M400 280C375 215 400 165 400 120"/><path d="M490 285C510 225 480 178 450 135"/>
+<path d="M340 145l10-20 18 9M390 130l10-20 10 20M440 145l10-20 18 9"/>
+</g>
+<g transform="translate(400 132)" fill="#f9fbf8" stroke="#397b73" stroke-width="8" stroke-linejoin="round">
+<path d="M0 0L-28-98Q-5-119 14-100L8-5Z"/>
+<path d="M0 0L98-28Q119-5 100 14L5 8Z" transform="rotate(90)"/>
+<path d="M0 0L-28-98Q-5-119 14-100L8-5Z" transform="rotate(180)"/>
+<path d="M0 0L98-28Q119-5 100 14L5 8Z" transform="rotate(270)"/>
+<circle r="12" fill="#d99a50" stroke="#397b73" stroke-width="5"/>
+</g>
+<path d="M400 146V345" stroke="#8b6b4c" stroke-width="9" stroke-linecap="round"/>
+<path d="M325 345H475" stroke="#397b73" stroke-width="12" stroke-linecap="round"/>
+<g>
+<g transform="translate(330 305)"><rect x="-19" y="15" width="38" height="38" rx="6" fill="#d7b77e" stroke="#9b774c" stroke-width="3"/><path d="M0 15C-18-7 0-25 0-33C17-15 17 0 0 15Z" fill="#e98d3d"/><path d="M0 9C-7-3 1-14 2-18C10-5 8 3 0 9Z" fill="#ffe3a0"/></g>
+<g transform="translate(470 305)"><rect x="-19" y="15" width="38" height="38" rx="6" fill="#d7b77e" stroke="#9b774c" stroke-width="3"/><path d="M0 15C-18-7 0-25 0-33C17-15 17 0 0 15Z" fill="#e98d3d"/><path d="M0 9C-7-3 1-14 2-18C10-5 8 3 0 9Z" fill="#ffe3a0"/></g>
+<g transform="translate(385 320)"><rect x="-19" y="15" width="38" height="38" rx="6" fill="#d7b77e" stroke="#9b774c" stroke-width="3"/><path d="M0 15C-18-7 0-25 0-33C17-15 17 0 0 15Z" fill="#e98d3d"/><path d="M0 9C-7-3 1-14 2-18C10-5 8 3 0 9Z" fill="#ffe3a0"/></g>
+<g transform="translate(415 320)"><rect x="-19" y="15" width="38" height="38" rx="6" fill="#d7b77e" stroke="#9b774c" stroke-width="3"/><path d="M0 15C-18-7 0-25 0-33C17-15 17 0 0 15Z" fill="#e98d3d"/><path d="M0 9C-7-3 1-14 2-18C10-5 8 3 0 9Z" fill="#ffe3a0"/></g>
+</g>
+<text x="400" y="415" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#315b54">الهواء الساخن يرتفع ويدير المروحة</text>
+</svg>
